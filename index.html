@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>互動學習網頁入口</title>
+  <title>POETLION｜互動學習與圖片工具入口</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -34,41 +34,94 @@
     header {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 40px 20px 24px;
+      padding: 32px 20px 20px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.08);
+      transition: background 0.2s ease;
+    }
+
+    .back-home:hover {
+      background: rgba(15, 118, 110, 0.16);
     }
 
     .eyebrow {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: var(--blue);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: 0.08em;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 5vw, 4.5rem);
-      line-height: 1.05;
+      font-size: clamp(1.85rem, 4.5vw, 3.4rem);
+      line-height: 1.1;
       letter-spacing: 0;
     }
 
     .intro {
-      margin: 18px 0 0;
+      margin: 14px 0 0;
       max-width: 760px;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1rem;
       line-height: 1.8;
     }
 
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 20px 56px;
+      padding: 12px 20px 64px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 32px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading:first-child {
+      margin-top: 8px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .section-heading span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -77,11 +130,12 @@
       appearance: none;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       color: var(--muted);
-      padding: 14px 12px;
-      min-height: 56px;
+      padding: 12px;
+      min-height: 52px;
       font: inherit;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -108,10 +162,10 @@
       align-items: stretch;
       min-height: 420px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       background: var(--paper);
       overflow: hidden;
-      box-shadow: 0 18px 50px rgba(23, 32, 51, 0.12);
+      box-shadow: 0 18px 50px rgba(23, 32, 51, 0.08);
     }
 
     .lesson-panel.active { display: grid; }
@@ -142,24 +196,23 @@
 
     .subject {
       margin: 0 0 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
       letter-spacing: 0.08em;
       color: var(--blue);
     }
 
-    .copy h2 {
-      margin: 0 0 16px;
-      font-size: clamp(1.75rem, 3.2vw, 3rem);
-      line-height: 1.14;
-      letter-spacing: 0;
+    .copy h3 {
+      margin: 0 0 14px;
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      line-height: 1.18;
     }
 
     .copy p {
       margin: 0 0 24px;
       color: var(--muted);
       line-height: 1.8;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .actions {
@@ -177,11 +230,85 @@
       padding: 0 18px;
       text-decoration: none;
       font-weight: 900;
-    }
-
-    .open-link {
       background: var(--blue);
       color: #fff;
+      transition: filter 0.2s ease;
+    }
+
+    .open-link:hover {
+      filter: brightness(0.92);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(23, 32, 51, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+    }
+
+    .tool-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 65%);
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+
+    .tool-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.1);
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .tool-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .tool-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .tool-link:hover {
+      filter: brightness(0.92);
     }
 
     .green { color: var(--green); }
@@ -191,12 +318,14 @@
     @media (max-width: 860px) {
       .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lesson-panel { grid-template-columns: 1fr; }
-      .preview { min-height: 320px; }
-      .copy { padding: 28px 22px; }
+      .preview { min-height: 300px; }
+      .copy { padding: 26px 20px; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .tool-card.featured { grid-column: span 1; }
     }
 
     @media (max-width: 520px) {
-      header { padding-top: 28px; }
+      header { padding-top: 24px; }
       .tabs { grid-template-columns: 1fr; }
       .preview iframe {
         width: 160%;
@@ -208,12 +337,21 @@
 </head>
 <body>
   <header>
-    <p class="eyebrow">INTERACTIVE LEARNING</p>
-    <h1>互動學習網頁入口</h1>
-    <p class="intro">以名稱分頁進入不同主題，保留各頁原本的互動設計。點選下方分頁查看預覽，再開啟完整頁面操作。</p>
+    <div class="top-nav">
+      <a class="back-home" href="https://dino1206.github.io/">← 返回 POETLION 官方主站</a>
+      <a class="back-home" href="#tools">前往圖片與貼圖工具 ↓</a>
+    </div>
+    <p class="eyebrow">POETLION WEB LAB</p>
+    <h1>互動學習與圖片工具入口</h1>
+    <p class="intro">整合自然、地理、數學、英文單字等互動式教材，以及免安裝的 LINE 貼圖與圖片處理工具。點選分頁預覽，或直接開啟完整頁面使用。</p>
   </header>
 
   <main>
+    <div class="section-heading">
+      <h2>📚 互動學習教材</h2>
+      <span>共 8 套免安裝互動教學網頁</span>
+    </div>
+
     <nav class="tabs" aria-label="學習網頁分頁">
       <button class="tab-button active" type="button" data-target="moon">月相視角</button>
       <button class="tab-button" type="button" data-target="contour">等高線剖面</button>
@@ -221,90 +359,152 @@
       <button class="tab-button" type="button" data-target="time">經緯度時間</button>
       <button class="tab-button" type="button" data-target="optics">光學實驗室</button>
       <button class="tab-button" type="button" data-target="light">光學原理</button>
+      <button class="tab-button" type="button" data-target="negatives">正負數數線</button>
+      <button class="tab-button" type="button" data-target="vocab">單字騎士團</button>
     </nav>
 
     <section class="lesson-panel active" id="moon" aria-labelledby="moon-title">
       <div class="preview"><iframe title="月相視角預覽" src="lessons/moon-phases.html"></iframe></div>
       <div class="copy">
         <p class="subject">地球科學</p>
-        <h2 id="moon-title">月相盈虧空間視角轉換器</h2>
+        <h3 id="moon-title">月相盈虧空間視角轉換器</h3>
         <p>從上帝視角拖曳月球位置，即時觀察地球人看到的月相變化，適合用來理解日、地、月相對位置。</p>
-        <div class="actions">
-          <a class="open-link" href="lessons/moon-phases.html">進入學習頁</a>
-        </div>
+        <div class="actions"><a class="open-link" href="lessons/moon-phases.html">進入學習頁</a></div>
       </div>
     </section>
 
     <section class="lesson-panel" id="contour" aria-labelledby="contour-title">
-      <div class="preview"><iframe title="等高線剖面預覽" src="lessons/contour-profile.html"></iframe></div>
+      <div class="preview"><iframe title="等高線剖面預覽" data-src="lessons/contour-profile.html"></iframe></div>
       <div class="copy">
         <p class="subject green">地理地形</p>
-        <h2 id="contour-title">等高線與地形剖面圖</h2>
+        <h3 id="contour-title">等高線與地形剖面圖</h3>
         <p>在等高線圖上拖曳剖面線，系統會即時產生側視剖面，協助學生連結俯視圖與地形起伏。</p>
-        <div class="actions">
-          <a class="open-link" href="lessons/contour-profile.html">進入學習頁</a>
-        </div>
+        <div class="actions"><a class="open-link" href="lessons/contour-profile.html">進入學習頁</a></div>
       </div>
     </section>
 
     <section class="lesson-panel" id="lens" aria-labelledby="lens-title">
-      <div class="preview"><iframe title="凸透鏡成像預覽" src="lessons/convex-lens.html"></iframe></div>
+      <div class="preview"><iframe title="凸透鏡成像預覽" data-src="lessons/convex-lens.html"></iframe></div>
       <div class="copy">
         <p class="subject amber">自然光學</p>
-        <h2 id="lens-title">凸透鏡成像互動模擬</h2>
+        <h3 id="lens-title">凸透鏡成像互動模擬</h3>
         <p>調整物距或選擇典型情境，觀察焦距、像距、實像與虛像之間的關係。</p>
-        <div class="actions">
-          <a class="open-link" href="lessons/convex-lens.html">進入學習頁</a>
-        </div>
+        <div class="actions"><a class="open-link" href="lessons/convex-lens.html">進入學習頁</a></div>
       </div>
     </section>
 
     <section class="lesson-panel" id="time" aria-labelledby="time-title">
-      <div class="preview"><iframe title="經緯度時間預覽" src="lessons/longitude-time.html"></iframe></div>
+      <div class="preview"><iframe title="經緯度時間預覽" data-src="lessons/longitude-time.html"></iframe></div>
       <div class="copy">
         <p class="subject violet">地理時區</p>
-        <h2 id="time-title">經緯度時間換算學習器</h2>
+        <h3 id="time-title">經緯度時間換算學習器</h3>
         <p>比較兩地經度與時間，練習時差、東加西減與跨日概念。</p>
-        <div class="actions">
-          <a class="open-link" href="lessons/longitude-time.html">進入學習頁</a>
-        </div>
+        <div class="actions"><a class="open-link" href="lessons/longitude-time.html">進入學習頁</a></div>
       </div>
     </section>
 
     <section class="lesson-panel" id="optics" aria-labelledby="optics-title">
-      <div class="preview"><iframe title="光學實驗室預覽" src="lessons/optics-lab.html"></iframe></div>
+      <div class="preview"><iframe title="光學實驗室預覽" data-src="lessons/optics-lab.html"></iframe></div>
       <div class="copy">
         <p class="subject amber">自然光學</p>
-        <h2 id="optics-title">光學實驗室：搶救視力大作戰</h2>
+        <h3 id="optics-title">光學實驗室：搶救視力大作戰</h3>
         <p>互動模擬近視與遠視的成因，並動態搭配凹透鏡或凸透鏡進行視力矯正，加強理化光學與透鏡觀念。</p>
-        <div class="actions">
-          <a class="open-link" href="lessons/optics-lab.html">進入學習頁</a>
-        </div>
+        <div class="actions"><a class="open-link" href="lessons/optics-lab.html">進入學習頁</a></div>
       </div>
     </section>
 
     <section class="lesson-panel" id="light" aria-labelledby="light-title">
-      <div class="preview"><iframe title="光學原理預覽" src="lessons/light-principles.html"></iframe></div>
+      <div class="preview"><iframe title="光學原理預覽" data-src="lessons/light-principles.html"></iframe></div>
       <div class="copy">
         <p class="subject amber">自然光學</p>
-        <h2 id="light-title">光的魔法實驗室：反射、折射與色散</h2>
-        <p>提供三個互動實驗桌，幫助學生透過手動調整雷射光入射角，直觀理解光的反射定律、折射偏向以及三稜鏡色散現象。</p>
-        <div class="actions">
-          <a class="open-link" href="lessons/light-principles.html">進入學習頁</a>
-        </div>
+        <h3 id="light-title">光的魔法實驗室：反射、折射與色散</h3>
+        <p>提供三個互動實驗桌，透過手動調整雷射光入射角，直觀理解光的反射定律、折射偏向以及三稜鏡色散現象。</p>
+        <div class="actions"><a class="open-link" href="lessons/light-principles.html">進入學習頁</a></div>
       </div>
     </section>
+
+    <section class="lesson-panel" id="negatives" aria-labelledby="negatives-title">
+      <div class="preview"><iframe title="正負數數線預覽" data-src="lessons/negatives.html"></iframe></div>
+      <div class="copy">
+        <p class="subject green">數學運算</p>
+        <h3 id="negatives-title">小企鵝的數線大冒險</h3>
+        <p>透過可愛企鵝在數線上的移動與轉向，輕鬆掌握正負數加減與「負負得正」的核心直覺。</p>
+        <div class="actions"><a class="open-link" href="lessons/negatives.html">進入學習頁</a></div>
+      </div>
+    </section>
+
+    <section class="lesson-panel" id="vocab" aria-labelledby="vocab-title">
+      <div class="preview"><iframe title="單字騎士團預覽" data-src="lessons/vocab_optimized.html"></iframe></div>
+      <div class="copy">
+        <p class="subject violet">語言學習</p>
+        <h3 id="vocab-title">單字騎士團</h3>
+        <p>遊戲化單字挑戰與記憶訓練工具，在闖關互動中累積核心字彙量。</p>
+        <div class="actions"><a class="open-link" href="lessons/vocab_optimized.html">進入學習頁</a></div>
+      </div>
+    </section>
+
+    <div class="section-heading" id="tools">
+      <h2>🛠️ 圖片與 LINE 貼圖工具</h2>
+      <span>純瀏覽器本機運算，隱私安全不傳雲端</span>
+    </div>
+
+    <div class="tools-grid">
+      <article class="tool-card featured">
+        <div>
+          <span class="tool-badge">主力推薦・四合一</span>
+          <h3>圖片工具箱（LINE 貼圖製作神器）</h3>
+          <p>整合「縮放與壓縮」、「圖層編輯」、「LINE 貼圖規格調整」與「批次切圖」四大功能，免安裝開啟即用，快速產出符合官方上架規範的貼圖檔案。</p>
+        </div>
+        <a class="tool-link" href="line_sticker_helper.html">開啟圖片工具箱 →</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="tool-badge">動態貼圖</span>
+          <h3>LINE 動態貼圖 / GIF 產生器</h3>
+          <p>將連續影格快速組合成符合 LINE 動態貼圖規格的 APNG 或 GIF 檔案，支援循環與影格速率調整。</p>
+        </div>
+        <a class="tool-link" href="tools/apng.html">開啟工具 →</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="tool-badge">去背處理</span>
+          <h3>智慧去背小幫手</h3>
+          <p>純前端去背輔助工具，快速清理純色背景與邊緣殘留，輸出透明背景 PNG。</p>
+        </div>
+        <a class="tool-link" href="tools/rmbg.html">開啟工具 →</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="tool-badge">經典版</span>
+          <h3>簡單的圖片工具 Pro</h3>
+          <p>輕量單頁圖片裁切、去背與標註編輯器，適合快速微調單張圖片素材。</p>
+        </div>
+        <a class="tool-link" href="tools/pic-tool.html">開啟工具 →</a>
+      </article>
+    </div>
   </main>
 
   <script>
     const buttons = [...document.querySelectorAll(".tab-button")];
     const panels = [...document.querySelectorAll(".lesson-panel")];
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const target = button.dataset.target;
-        buttons.forEach((item) => item.classList.toggle("active", item === button));
-        panels.forEach((panel) => panel.classList.toggle("active", panel.id === target));
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.target;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        panels.forEach((p) => {
+          const isTarget = p.id === target;
+          p.classList.toggle("active", isTarget);
+          if (isTarget) {
+            const iframe = p.querySelector("iframe");
+            if (iframe && !iframe.getAttribute("src") && iframe.dataset.src) {
+              iframe.setAttribute("src", iframe.dataset.src);
+            }
+          }
+        });
       });
     });
   </script>
